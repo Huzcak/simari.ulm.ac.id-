@@ -1,4 +1,8 @@
 
+/* =========================================
+   PENGATURAN DASAR
+========================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -32,7 +36,10 @@ main {
     overflow: hidden;
 }
 
-/* HERO SECTION */
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
     min-height: 710px;
@@ -108,7 +115,9 @@ main {
 }
 
 
-/* PANEL KUNING */
+/* =========================================
+   PANEL LOGO ULM (DESKTOP)
+========================================= */
 
 .hero-brand {
     background: #ffd334;
@@ -131,7 +140,6 @@ main {
     box-shadow: 0 0 0 8px rgba(255,255,255,.25);
 }
 
-
 .mark-inner span {
     font-size: clamp(25px, 3vw, 44px);
     letter-spacing: 3px;
@@ -148,7 +156,7 @@ main {
     letter-spacing: 5px;
 }
 
-.brand-name.h2 {
+.brand-name h2 {
     font-size: clamp(30px, 4vw, 60px);
     font-weight: 300;
     margin-top: 15px;
@@ -161,7 +169,9 @@ main {
 }
 
 
-/* ABOUT SECTION */
+/* =========================================
+   ABOUT SECTION
+========================================= */
 
 .about {
     display: grid;
@@ -250,7 +260,9 @@ main {
 }
 
 
-/* LOGIN SECTION */
+/* =========================================
+   LOGIN SECTION
+========================================= */
 
 .login-section {
     display: grid;
@@ -333,11 +345,12 @@ main {
 }
 
 
-/* PANEL ORANYE */
+/* =========================================
+   PANEL KUNCI (DESKTOP)
+========================================= */
 
 .login-side {
     background:
-       
         url("https://simari.ulm.ac.id/assets/new_landing/img/contact-right-bg.png")
         center / cover;
 
@@ -383,7 +396,9 @@ main {
 }
 
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
     min-height: 100px;
@@ -400,7 +415,9 @@ footer {
 }
 
 
-/* TOMBOL KEMBALI */
+/* =========================================
+   TOMBOL KEMBALI KE ATAS
+========================================= */
 
 .back-top {
     position: fixed;
@@ -415,10 +432,13 @@ footer {
     font-size: 30px;
     cursor: pointer;
     box-shadow: 0 3px 10px #0003;
+    z-index: 10;
 }
 
 
-/* AKSESIBILITAS */
+/* =========================================
+   AKSESIBILITAS
+========================================= */
 
 .sr-only {
     position: absolute;
@@ -433,67 +453,250 @@ footer {
 }
 
 
-/* RESPONSIVE HP */
+/* =========================================
+   RESPONSIVE HP
+========================================= */
 
-@media(max-width: 760px) {
+@media (max-width: 760px) {
 
-    .hero,
-    .login-section {
-        grid-template-columns: 1fr;
+    /* HERO */
+
+    .hero {
+        position: relative;
+        display: block;
+        min-height: 560px;
+        height: 560px;
+        margin: 0;
     }
 
-    .hero,
-    .hero-photo,
+    .hero-photo {
+        width: 100%;
+        height: 560px;
+        min-height: 560px;
+        background-position: center;
+    }
+
+    /* HILANGKAN PANEL LOGO ULM */
+
     .hero-brand {
-        min-height: 600px;
+        display: none !important;
     }
 
-    .hero-brand {
-        min-height: 390px;
-    }
+    /* JUDUL HERO */
 
     .hero-copy {
-        top: 24%;
-        left: 8%;
+        position: absolute;
+        top: 30%;
+        left: 5%;
+        right: 5%;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .tag {
+        font-size: 12px;
+    }
+
+    .short-line {
+        width: 45px;
+        height: 2px;
+        margin: 15px auto 22px;
     }
 
     .hero h1 {
-        font-size: clamp(38px, 10vw, 60px);
+        font-size: clamp(28px, 7vw, 43px);
+        line-height: 1.25;
+        letter-spacing: -0.7px;
+        font-weight: 300;
+        margin-bottom: 22px;
     }
 
+    .hero-actions {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .outline-btn {
+        font-size: 10px;
+        padding: 11px 16px;
+    }
+
+
+    /* ABOUT */
+
     .about {
-        grid-template-columns: 1fr;
+        display: block;
+        min-height: auto;
+        margin-top: 10px;
     }
 
     .about-tile {
-        min-height: 340px;
+        display: none;
     }
 
     .about-copy {
-        padding: 42px 7%;
+        min-height: 400px;
+        padding: 35px 5% 45px;
+        text-align: center;
+        background: #f0f0f0;
+    }
+
+    .eyebrow {
+        font-size: 23px;
+        letter-spacing: 6px;
+        margin-bottom: 12px;
+    }
+
+    .about-copy h2 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .about-copy p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .about-copy ul {
+        font-size: 11px;
+        line-height: 1.9;
+        margin: 12px 0;
+    }
+
+    .solid-red {
+        font-size: 10px;
+        padding: 13px 20px;
+        margin-top: 20px;
+    }
+
+
+    /* LOGIN */
+
+    .login-section {
+        display: block;
+        min-height: auto;
+        margin-top: 10px;
     }
 
     .login-photo {
-        min-height: 520px;
+        width: 100%;
+        min-height: 330px;
+        height: 330px;
+        background-position: center;
+        align-items: center;
     }
 
-    .login-side {
-        min-height: 390px;
+    .login-photo::before {
+        background: rgba(0, 20, 35, 0.55);
     }
 
     .login-form {
-        width: 84%;
+        width: 87%;
+        margin: 0 auto;
+    }
+
+    .login-form input {
+        width: 100%;
+        height: 38px;
+        margin-bottom: 22px;
+        padding: 0 12px;
+        font-size: 12px;
+        color: white;
+        background: rgba(255,255,255,0.16);
+        border-bottom: 2px solid white;
+    }
+
+    .login-form input::placeholder {
+        color: rgba(255,255,255,0.65);
     }
 
     .form-actions {
-        align-items: flex-start;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .form-actions button,
+    .help-pill {
+        font-size: 10px;
+        padding: 12px 17px;
     }
 
     .help-pill {
-        max-width: 100%;
+        max-width: 65%;
+    }
+
+    /* HILANGKAN PANEL KUNCI */
+
+    .login-side {
+        display: none !important;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        min-height: 80px;
+        padding: 20px 10px;
+        font-size: 11px;
+    }
+
+
+    /* TOMBOL KEMBALI */
+
+    .back-top {
+        width: 40px;
+        height: 40px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 22px;
     }
 
     .demo-ribbon {
         font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   HP LAYAR KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .hero {
+        height: 520px;
+        min-height: 520px;
+    }
+
+    .hero-photo {
+        height: 520px;
+        min-height: 520px;
+    }
+
+    .hero-copy {
+        top: 32%;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .about-copy {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .login-photo {
+        min-height: 310px;
+        height: 310px;
+    }
+
+    .help-pill {
+        font-size: 9px;
+        padding: 11px 12px;
     }
 }
